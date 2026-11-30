@@ -274,32 +274,45 @@ const lanyardBox = document.querySelector("#lanyard");
 
 // (No se monta en navegadores automatizados, como el del prerender del build)
 if (lanyardBox && "IntersectionObserver" in window && !navigator.webdriver) {
+  const movil = window.matchMedia("(max-width: 700px)");
+  let mountLanyard = null;
+  let desmontar = null;
+
+  // En escritorio el lienzo cubre toda la sección y la tarjeta cuelga a la
+  // derecha; en móvil ocupa solo su bloque, centrada.
+  const montar = () => {
+    desmontar?.();
+    desmontar = mountLanyard(lanyardBox, {
+      frontImage: "/imagenes/sobre-mi/tarjeta-frontal.webp",
+      backImage: "/imagenes/sobre-mi/tarjeta-trasera.webp",
+      imageFit: "cover",
+      cardColor: "#ffffff",
+      orientation: "portrait",
+      finish: "glossy",
+      cornerRadius: 0.3,
+      size: movil.matches ? 0.6 : 0.5,
+      anchor: movil.matches ? "center" : "right",
+      strapLength: 0.5,
+      strapColor: "#111111",
+      strapWidth: 0.65,
+      metal: "silver",
+      gravity: 1,
+      damping: 0.5,
+      elasticity: 0.5,
+      breeze: 0.5,
+      interactive: true,
+      intro: true,
+    });
+  };
+
   const lanyardObserver = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       lanyardObserver.disconnect();
-      import("./lanyard").then(({ mountLanyard }) => {
-        mountLanyard(lanyardBox, {
-          frontImage: "/imagenes/sobre-mi/tarjeta-frontal.webp",
-          backImage: "/imagenes/sobre-mi/tarjeta-trasera.webp",
-          imageFit: "cover",
-          cardColor: "#ffffff",
-          orientation: "portrait",
-          finish: "glossy",
-          cornerRadius: 0.3,
-          size: 0.6,
-          anchor: "center",
-          strapLength: 0.5,
-          strapColor: "#111111",
-          strapWidth: 0.65,
-          metal: "silver",
-          gravity: 1,
-          damping: 0.5,
-          elasticity: 0.5,
-          breeze: 0.5,
-          interactive: true,
-          intro: true,
-        });
+      import("./lanyard").then((modulo) => {
+        mountLanyard = modulo.mountLanyard;
+        montar();
+        movil.addEventListener("change", montar);
       });
     },
     { rootMargin: "400px" },
