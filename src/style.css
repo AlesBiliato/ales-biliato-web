@@ -850,10 +850,13 @@ html.js-anim .section-line[data-animate].is-visible {
     min-height: 0;
   }
 
+  /* El lienzo llega hasta el borde de la sección (a lo ancho y por debajo),
+     para que la tarjeta no se corte al arrastrarla. */
   .about-lanyard {
     position: relative;
     inset: auto;
-    height: 520px;
+    height: 584px;
+    margin: 0 calc(var(--gutter) * -1) -4rem;
     /* La cinta aparece suavemente desde arriba en vez de cortarse en seco */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 22%);

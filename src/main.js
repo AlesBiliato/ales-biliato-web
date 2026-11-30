@@ -290,7 +290,7 @@ if (lanyardBox && "IntersectionObserver" in window && !navigator.webdriver) {
       orientation: "portrait",
       finish: "glossy",
       cornerRadius: 0.3,
-      size: movil.matches ? 0.6 : 0.5,
+      size: movil.matches ? 0.534 : 0.5, // (móvil: 0,6 × 520 / 584, para mantener el tamaño de la tarjeta)
       anchor: movil.matches ? "center" : "right",
       strapLength: 0.5,
       strapColor: "#111111",
