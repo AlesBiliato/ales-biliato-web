@@ -116,23 +116,31 @@ document.querySelector("#app").innerHTML = /* HTML */ `
     <section id="sobre-mi" class="section about-section" data-animate>
       <p class="eyebrow">Mi enfoque</p>
       <div class="about-grid">
-        <div>
+        <div class="about-text">
           <h2>Diseño y desarrollo con atención al detalle</h2>
+
+          <div class="about-content">
+            <p>
+              Soy Alessandro Biliato y trabajo desde Ciutadella de Menorca.
+              Diseño y desarrollo páginas web y aplicaciones pensadas para ser
+              claras, útiles y fáciles de usar, tanto para negocios de la isla
+              como para clientes de toda España.
+            </p>
+
+            <p>
+              Me gusta entender cada proyecto, organizar sus contenidos y
+              convertir una idea en una experiencia web útil y fácil de
+              utilizar.
+            </p>
+          </div>
         </div>
 
-        <div class="about-content">
-          <p>
-            Soy Alessandro Biliato y trabajo desde Ciutadella de Menorca.
-            Diseño y desarrollo páginas web y aplicaciones pensadas para ser
-            claras, útiles y fáciles de usar, tanto para negocios de la isla
-            como para clientes de toda España.
-          </p>
-
-          <p>
-            Me gusta entender cada proyecto, organizar sus contenidos y
-            convertir una idea en una experiencia web útil y fácil de utilizar.
-          </p>
-        </div>
+        <div
+          id="lanyard"
+          class="about-lanyard"
+          role="img"
+          aria-label="Foto de Alessandro Biliato en una tarjeta identificativa colgada de una cinta"
+        ></div>
       </div>
     </section>
 
@@ -259,6 +267,45 @@ document.addEventListener("keydown", (event) => {
 });
 
 initScrollUI();
+
+// Tarjeta colgante de "Mi enfoque": three.js pesa bastante, así que solo se
+// descarga cuando el usuario se acerca a esa sección.
+const lanyardBox = document.querySelector("#lanyard");
+
+// (No se monta en navegadores automatizados, como el del prerender del build)
+if (lanyardBox && "IntersectionObserver" in window && !navigator.webdriver) {
+  const lanyardObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      lanyardObserver.disconnect();
+      import("./lanyard").then(({ mountLanyard }) => {
+        mountLanyard(lanyardBox, {
+          frontImage: "/imagenes/sobre-mi/tarjeta-frontal.webp",
+          backImage: "/imagenes/sobre-mi/tarjeta-trasera.webp",
+          imageFit: "cover",
+          cardColor: "#ffffff",
+          orientation: "portrait",
+          finish: "glossy",
+          cornerRadius: 0.3,
+          size: 0.6,
+          anchor: "center",
+          strapLength: 0.5,
+          strapColor: "#111111",
+          strapWidth: 0.65,
+          metal: "silver",
+          gravity: 1,
+          damping: 0.5,
+          elasticity: 0.5,
+          breeze: 0.5,
+          interactive: true,
+          intro: true,
+        });
+      });
+    },
+    { rootMargin: "400px" },
+  );
+  lanyardObserver.observe(lanyardBox);
+}
 
 const contactForm = document.querySelector(".contact-form");
 const contactFeedback = document.querySelector(".contact-feedback");

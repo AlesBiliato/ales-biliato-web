@@ -10,9 +10,13 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "prettier": "^3.9.9",
     "puppeteer": "^25.19.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }
