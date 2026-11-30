@@ -89,10 +89,20 @@
 }
 
 .service-feature-number {
-  margin-bottom: 3rem;
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid rgb(110 160 255 / 45%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgb(110 160 255 / 30%), rgb(255 255 255 / 70%));
+  box-shadow: 0 6px 16px rgb(110 160 255 / 18%), inset 0 1px 0 rgb(255 255 255 / 80%);
+  color: #0f2457;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .service-feature h3 {
@@ -415,6 +425,6 @@
   }
 
   .service-feature-number {
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
 }

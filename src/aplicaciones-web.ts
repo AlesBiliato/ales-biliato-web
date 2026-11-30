@@ -21,7 +21,7 @@ const app = getRequiredElement<HTMLDivElement>("#servicio-app");
 app.innerHTML = /* HTML */ `
   <header class="site-header">
     <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.png" alt="Ales Biliato" />
+      <img src="/logos/ales-biliato-logo-horizontal.webp" alt="Ales Biliato" />
     </a>
 
     <button
@@ -70,7 +70,7 @@ app.innerHTML = /* HTML */ `
 
       <div class="service-hero-visual" data-animate style="--delay: 200ms">
         <img
-          src="/imagenes/servicios/servicio-aplicaciones-web.png"
+          src="/imagenes/servicios/servicio-aplicaciones-web.webp"
           alt="Panel de una aplicación web con datos, gráficos y controles"
         />
       </div>
@@ -109,7 +109,7 @@ app.innerHTML = /* HTML */ `
 
       <div class="service-feature-grid" data-stagger>
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">1</p>
+          <p class="service-feature-number">01</p>
           <h3>Análisis del proceso</h3>
           <p>
             Estudiamos cómo trabajas, qué información necesitas gestionar y qué
@@ -118,7 +118,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">2</p>
+          <p class="service-feature-number">02</p>
           <h3>Estructura y experiencia</h3>
           <p>
             Organizo las pantallas y los recorridos para que cada tarea resulte
@@ -127,7 +127,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">3</p>
+          <p class="service-feature-number">03</p>
           <h3>Diseño de la interfaz</h3>
           <p>
             Creo una interfaz coherente con el proyecto, fácil de entender y
@@ -136,7 +136,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">4</p>
+          <p class="service-feature-number">04</p>
           <h3>Funcionalidades a medida</h3>
           <p>
             Desarrollo las funciones necesarias para gestionar reservas,
@@ -145,7 +145,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">5</p>
+          <p class="service-feature-number">05</p>
           <h3>Adaptación por dispositivo</h3>
           <p>
             La aplicación se adapta a ordenador, tablet o teléfono según el
@@ -154,7 +154,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">6</p>
+          <p class="service-feature-number">06</p>
           <h3>Pruebas y publicación</h3>
           <p>
             Reviso los recorridos principales, corrijo incidencias y preparo la
@@ -253,10 +253,10 @@ app.innerHTML = /* HTML */ `
 
           <div class="service-example-visual">
             <img
-              src="/imagenes/club-baldos/captura-reservas-desktop-real.png"
+              src="/imagenes/club-baldos/captura-reservas-desktop-real.webp"
               alt="Proceso real de reserva en la aplicación web de Club Baldo’s"
-              width="2880"
-              height="1800"
+              width="1600"
+              height="1000"
               loading="lazy"
             />
           </div>
@@ -282,10 +282,10 @@ app.innerHTML = /* HTML */ `
 
           <div class="service-example-visual">
             <img
-              src="/imagenes/volleystats/captura-desktop-real.png"
+              src="/imagenes/volleystats/captura-desktop-real.webp"
               alt="Registro real de un partido dentro de VolleyStats"
-              width="2880"
-              height="1800"
+              width="1600"
+              height="1000"
               loading="lazy"
             />
           </div>

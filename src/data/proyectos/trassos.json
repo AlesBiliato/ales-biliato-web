@@ -89,7 +89,7 @@
   },
   "imagenes": {
     "escritorio": "captura-desktop.webp",
-    "movil": "captura-mobile.png",
+    "movil": "captura-mobile.webp",
     "alt": {
       "escritorio": "Portada de la web de Trassos en ordenador",
       "movil": "Web de Trassos en un teléfono móvil",

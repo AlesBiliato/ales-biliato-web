@@ -59,11 +59,27 @@ function leerTamano(ruta) {
     }
   }
 
-  if (ext === ".webp" && buf.toString("ascii", 12, 16) === "VP8X") {
-    return {
-      width: 1 + buf.readUIntLE(24, 3),
-      height: 1 + buf.readUIntLE(27, 3),
-    };
+  if (ext === ".webp" && buf.length > 30) {
+    const tipo = buf.toString("ascii", 12, 16);
+    // Con transparencia (extendido)
+    if (tipo === "VP8X") {
+      return {
+        width: 1 + buf.readUIntLE(24, 3),
+        height: 1 + buf.readUIntLE(27, 3),
+      };
+    }
+    // Con pérdida y sin transparencia
+    if (tipo === "VP8 ") {
+      return {
+        width: buf.readUInt16LE(26) & 0x3fff,
+        height: buf.readUInt16LE(28) & 0x3fff,
+      };
+    }
+    // Sin pérdida
+    if (tipo === "VP8L") {
+      const bits = buf.readUInt32LE(21);
+      return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+    }
   }
 
   return {};

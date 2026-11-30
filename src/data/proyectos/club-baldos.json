@@ -90,8 +90,8 @@
   "imagenes": {
     "portada": false,
     "responsive": false,
-    "escritorio": "portada-desktop.png",
-    "movil": "portada-mobile.png",
+    "escritorio": "portada-desktop.webp",
+    "movil": "portada-mobile.webp",
     "alt": {
       "portada": "Aplicación web de Club Baldo’s mostrada en ordenador y teléfono móvil",
       "tarjeta": "Aplicación web de Club Baldo’s",
@@ -100,7 +100,7 @@
       "movil": "Aplicación de Club Baldo’s en un teléfono móvil",
       "seccionEscritorio": "Pantalla de reservas de Club Baldo’s en ordenador, con los horarios disponibles"
     },
-    "seccionEscritorio": "captura-reservas-desktop-real.png"
+    "seccionEscritorio": "captura-reservas-desktop-real.webp"
   },
   "colorPantalla": "#f4f7f1"
 }

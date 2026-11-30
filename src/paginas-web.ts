@@ -21,7 +21,7 @@ const app = getRequiredElement<HTMLDivElement>("#servicio-app");
 app.innerHTML = /* HTML */ `
   <header class="site-header">
     <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.png" alt="Ales Biliato" />
+      <img src="/logos/ales-biliato-logo-horizontal.webp" alt="Ales Biliato" />
     </a>
 
     <button
@@ -70,7 +70,7 @@ app.innerHTML = /* HTML */ `
 
       <div class="service-hero-visual" data-animate style="--delay: 200ms">
         <img
-          src="/imagenes/servicios/servicio-paginas-web.png"
+          src="/imagenes/servicios/servicio-paginas-web.webp"
           alt="Página web adaptada a ordenador y teléfono móvil"
         />
       </div>
@@ -107,7 +107,7 @@ app.innerHTML = /* HTML */ `
 
       <div class="service-feature-grid" data-stagger>
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">1</p>
+          <p class="service-feature-number">01</p>
           <h3>Estructura y contenidos</h3>
           <p>
             Organizamos las secciones y la información para que tus servicios se
@@ -116,7 +116,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">2</p>
+          <p class="service-feature-number">02</p>
           <h3>Diseño adaptado al negocio</h3>
           <p>
             Creo una interfaz visual coherente con tu identidad, evitando
@@ -125,7 +125,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">3</p>
+          <p class="service-feature-number">03</p>
           <h3>Adaptación a móviles</h3>
           <p>
             La web se diseña para que el contenido, la navegación y los
@@ -135,7 +135,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">4</p>
+          <p class="service-feature-number">04</p>
           <h3>Desarrollo y rendimiento</h3>
           <p>
             Desarrollo una web ligera y cuidada técnicamente para ofrecer una
@@ -144,7 +144,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">5</p>
+          <p class="service-feature-number">05</p>
           <h3>Formulario de contacto</h3>
           <p>
             Preparo un canal claro para que las personas interesadas puedan
@@ -153,7 +153,7 @@ app.innerHTML = /* HTML */ `
         </article>
 
         <article class="service-feature" data-animate>
-          <p class="service-feature-number">6</p>
+          <p class="service-feature-number">06</p>
           <h3>Base técnica para Google</h3>
           <p>
             Configuro títulos, descripciones, estructura semántica e indexación
@@ -247,10 +247,10 @@ app.innerHTML = /* HTML */ `
       </div>
 
       <img
-        src="/imagenes/campus-camila-hiruela/mockup-responsive-dispositivos-real.png"
+        src="/imagenes/campus-camila-hiruela/mockup-responsive-dispositivos-real.webp"
         alt="Web del Campus Camila Hiruela mostrada en tablets y teléfono móvil"
-        width="1448"
-        height="1086"
+        width="1200"
+        height="900"
         loading="lazy"
       />
     </section>

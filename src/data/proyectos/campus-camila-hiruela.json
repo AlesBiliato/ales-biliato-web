@@ -90,8 +90,8 @@
   "imagenes": {
     "portada": false,
     "responsive": false,
-    "escritorio": "captura-desktop-real.png",
-    "movil": "captura-mobile-real.png",
+    "escritorio": "captura-desktop-real.webp",
+    "movil": "captura-mobile-real.webp",
     "alt": {
       "portada": "Página web real del Campus Camila Hiruela mostrada en un ordenador portátil",
       "tarjeta": "Web del Campus Camila Hiruela mostrada en ordenador y teléfono móvil",

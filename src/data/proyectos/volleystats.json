@@ -90,8 +90,8 @@
   "imagenes": {
     "portada": false,
     "responsive": false,
-    "escritorio": "captura-desktop-real.png",
-    "tablet": "portada-tablet-horizontal.png",
+    "escritorio": "captura-desktop-real.webp",
+    "tablet": "portada-tablet-horizontal.webp",
     "alt": {
       "portada": "Aplicación web VolleyStats mostrada en ordenador y tablet",
       "tarjeta": "Aplicación web VolleyStats",

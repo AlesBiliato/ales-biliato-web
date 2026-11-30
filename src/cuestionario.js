@@ -10,7 +10,7 @@ const app = document.querySelector("#cuestionario-app");
 app.innerHTML = /* HTML */ `
   <header class="site-header">
     <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.png" alt="Ales Biliato" />
+      <img src="/logos/ales-biliato-logo-horizontal.webp" alt="Ales Biliato" />
     </a>
 
     <button

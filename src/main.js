@@ -8,7 +8,7 @@ import { renderTarjeta } from "./proyectos-ui";
 document.querySelector("#app").innerHTML = /* HTML */ `
   <header class="site-header">
     <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.png" alt="Ales Biliato" />
+      <img src="/logos/ales-biliato-logo-horizontal.webp" alt="Ales Biliato" />
     </a>
 
     <button
@@ -77,7 +77,7 @@ document.querySelector("#app").innerHTML = /* HTML */ `
         >
           <!-- Tarjeta Páginas web -->
           <img
-            src="/imagenes/servicios/servicio-paginas-web.png"
+            src="/imagenes/servicios/servicio-paginas-web.webp"
             alt="Vista de una página web en ordenador y móvil"
             loading="lazy"
           />
@@ -98,7 +98,7 @@ document.querySelector("#app").innerHTML = /* HTML */ `
         >
           <!-- Tarjeta Aplicaciones web -->
           <img
-            src="/imagenes/servicios/servicio-aplicaciones-web.png"
+            src="/imagenes/servicios/servicio-aplicaciones-web.webp"
             alt="Panel de una aplicación web con gráficos y controles"
             loading="lazy"
           />
