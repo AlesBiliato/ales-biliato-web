@@ -219,6 +219,11 @@ h2 {
     display: block;
     white-space: nowrap;
   }
+
+  .hero h1 .hero-line:first-child {
+    font-size: 1.45em;
+    line-height: 1.1;
+  }
 }
 
 .hero-text {
