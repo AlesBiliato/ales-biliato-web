@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
   "devDependencies": {
     "prettier": "^3.9.9",
+    "puppeteer": "^25.19.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"
   }
