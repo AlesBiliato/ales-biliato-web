@@ -205,7 +205,20 @@ h2 {
   max-width: 1200px;
   margin-right: auto;
   margin-left: auto;
-  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  font-size: clamp(2.5rem, 4.3vw, 4.5rem);
+}
+
+/* En escritorio el título siempre se reparte en las mismas dos líneas y solo
+   cambia el tamaño de la letra, que escala con el ancho de la pantalla. */
+@media (min-width: 901px) {
+  .hero h1 {
+    max-width: none;
+  }
+
+  .hero h1 .hero-line {
+    display: block;
+    white-space: nowrap;
+  }
 }
 
 .hero-text {

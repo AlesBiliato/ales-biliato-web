@@ -36,7 +36,10 @@ document.querySelector("#app").innerHTML = /* HTML */ `
           <span class="hero-badge-dot" aria-hidden="true"></span>
           Disponible para nuevos proyectos
         </a>
-        <h1 data-animate>Diseño web en Menorca: páginas claras, modernas y profesionales.</h1>
+        <h1 data-animate>
+          <span class="hero-line">Diseño web en Menorca:</span>
+          <span class="hero-line">páginas claras, modernas y profesionales.</span>
+        </h1>
         <p class="hero-text" data-animate style="--delay: 150ms">
           Diseño y desarrollo de páginas web para pequeñas empresas y
           profesionales de Menorca y de toda España que quieren mejorar su
