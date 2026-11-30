@@ -194,6 +194,37 @@ app.innerHTML = /* HTML */ `
       </div>
     </section>
 
+    <section class="section service-process" data-animate>
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Un proceso claro, de la primera conversación a la publicación</h2>
+
+      <div class="service-process-grid" data-stagger>
+        <article data-animate>
+          <p class="service-step-label">Semana 1</p>
+          <h3>Primera conversación</h3>
+          <p>Hablamos, en persona en Ciutadella o por videollamada, sobre tu negocio, tus clientes y qué necesitas que haga tu web.</p>
+        </article>
+
+        <article data-animate>
+          <p class="service-step-label">Semana 1–2</p>
+          <h3>Estructura y diseño</h3>
+          <p>Organizamos los contenidos y diseño cada sección para que la web se entienda a primera vista.</p>
+        </article>
+
+        <article data-animate>
+          <p class="service-step-label">Semana 2–3</p>
+          <h3>Desarrollo</h3>
+          <p>Construyo la web para que cargue rápido y se vea bien en móvil y en ordenador.</p>
+        </article>
+
+        <article data-animate>
+          <p class="service-step-label">Semana 3</p>
+          <h3>Revisión y publicación</h3>
+          <p>Revisamos juntos el resultado, ajustamos lo necesario y publicamos la web.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section service-project" data-animate>
       <div class="service-project-content">
         <p class="eyebrow">Proyecto relacionado</p>
@@ -222,6 +253,38 @@ app.innerHTML = /* HTML */ `
         height="1086"
         loading="lazy"
       />
+    </section>
+
+    <section class="section service-faq" data-animate>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que suelen preguntarme antes de empezar</h2>
+
+      <div class="service-faq-list">
+        <details class="service-faq-item">
+          <summary>¿Cuánto se tarda en tener lista mi web?</summary>
+          <p>Un proyecto habitual se completa en unas 3 semanas. El tiempo exacto depende del tamaño de la web y de lo rápido que podamos cerrar los contenidos.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Trabajas con negocios de Menorca?</summary>
+          <p>Sí. Trabajo desde Ciutadella de Menorca: puedo reunirme en persona con negocios y profesionales de la isla y trabajar en remoto, por videollamada, con clientes de toda España.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Cuánto cuesta una página web?</summary>
+          <p>El coste depende de lo que necesite cada proyecto. Cuéntame qué buscas y lo revisamos juntos.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Mi web se verá bien en el móvil?</summary>
+          <p>Sí. Cada web se diseña y se prueba para que funcione correctamente tanto en teléfono móvil como en ordenador.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Mi web aparecerá en Google?</summary>
+          <p>La web se entrega con una base técnica pensada para Google: títulos, descripciones y una estructura clara. Aparecer en buenas posiciones depende además de los contenidos y de la competencia, y nadie puede garantizar un puesto concreto.</p>
+        </details>
+      </div>
     </section>
 
     <section class="section service-cta" data-animate>

@@ -198,6 +198,37 @@ app.innerHTML = /* HTML */ `
       </div>
     </section>
 
+    <section class="section service-process" data-animate>
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Un proceso claro, desde entender tu necesidad hasta la puesta en marcha</h2>
+
+      <div class="service-process-grid" data-stagger>
+        <article data-animate>
+          <p class="service-step-label">Semana 1</p>
+          <h3>Análisis del proceso</h3>
+          <p>Hablamos, en persona en Ciutadella o por videollamada, sobre cómo trabajas hoy y qué quieres simplificar.</p>
+        </article>
+
+        <article data-animate>
+          <p class="service-step-label">Semana 1–2</p>
+          <h3>Diseño de la interfaz</h3>
+          <p>Defino la estructura y el diseño de la aplicación para que sea fácil de usar desde el primer momento.</p>
+        </article>
+
+        <article data-animate>
+          <p class="service-step-label">Semana 2–3</p>
+          <h3>Desarrollo</h3>
+          <p>Construyo las funcionalidades a medida y las adapto a móvil y ordenador.</p>
+        </article>
+
+        <article data-animate>
+          <p class="service-step-label">Semana 3</p>
+          <h3>Pruebas y publicación</h3>
+          <p>Probamos la aplicación con casos reales, corregimos lo necesario y la ponemos en marcha.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section service-examples" data-animate>
       <p class="eyebrow">Ejemplos en funcionamiento</p>
 
@@ -259,6 +290,38 @@ app.innerHTML = /* HTML */ `
             />
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section service-faq" data-animate>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que suelen preguntarme antes de empezar</h2>
+
+      <div class="service-faq-list">
+        <details class="service-faq-item">
+          <summary>¿Cuánto se tarda en tener lista una aplicación?</summary>
+          <p>Depende del alcance. Una primera versión funcional se plantea en unas 3 semanas, y se puede ampliar después con nuevas funcionalidades.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Trabajas con negocios de Menorca?</summary>
+          <p>Sí. Trabajo desde Ciutadella de Menorca: puedo reunirme en persona con negocios y profesionales de la isla y trabajar en remoto, por videollamada, con clientes de toda España.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Cuánto cuesta una aplicación web a medida?</summary>
+          <p>El coste depende de lo que necesite cada proyecto. Cuéntame qué buscas y lo revisamos juntos.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Qué tipo de aplicaciones desarrollas?</summary>
+          <p>Herramientas web para necesidades concretas, como gestionar reservas y disponibilidad o registrar y analizar datos, sobre todo para negocios que hoy hacen estos procesos de forma manual.</p>
+        </details>
+
+        <details class="service-faq-item">
+          <summary>¿Se podrá usar desde el móvil?</summary>
+          <p>Sí. La aplicación se adapta a los distintos dispositivos para que puedas usarla tanto en ordenador como en teléfono o tablet.</p>
+        </details>
       </div>
     </section>
 

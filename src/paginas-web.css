@@ -258,6 +258,100 @@
 }
 
 /* ==================================================
+   6B. PROCESO Y PREGUNTAS FRECUENTES
+================================================== */
+
+.service-process > h2,
+.service-faq > h2 {
+  max-width: 850px;
+}
+
+.service-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.service-process-grid article {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-text);
+}
+
+.service-step-label {
+  margin-bottom: 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.service-process-grid h3 {
+  font-size: 1.3rem;
+}
+
+.service-process-grid article > p:last-child {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.service-faq-list {
+  max-width: 850px;
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.service-faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.service-faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.service-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.service-faq-item[open] summary::after {
+  content: "\2013";
+}
+
+.service-faq-item p {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+  .service-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .service-process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
    7. RESPONSIVE
 ================================================== */
 
