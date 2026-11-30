@@ -23,8 +23,16 @@ const browser = await puppeteer.launch({ args: ["--no-sandbox"] });
 try {
   for (const ruta of rutas) {
     const page = await browser.newPage();
+
+    // Los vídeos no hacen falta para el HTML y pueden dejar la carga colgada
+    await page.setRequestInterception(true);
+    page.on("request", (req) =>
+      req.resourceType() === "media" ? req.abort() : req.continue(),
+    );
+
     await page.goto(`http://127.0.0.1:${PORT}${ruta}`, {
-      waitUntil: "networkidle0",
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
     });
 
     // Espera a que el JS haya pintado algo dentro del contenedor
