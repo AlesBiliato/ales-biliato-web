@@ -170,6 +170,28 @@ function paginaHtml(p) {
   const principal = p.imagenes.portada ?? p.imagenes.escritorio;
   const imagen = SITE_URL + principal.src;
 
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: p.nombre,
+        description: descripcion,
+        url,
+        image: imagen,
+        inLanguage: "es",
+        author: { "@id": `${SITE_URL}/#alessandro-biliato` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: p.nombre, item: url },
+        ],
+      },
+    ],
+  }).replace(/</g, "\u003c");
+
   return `<!doctype html>
 <html lang="es">
   <head>
@@ -197,6 +219,8 @@ function paginaHtml(p) {
     <meta name="twitter:title" content="${esc(titulo)}" />
     <meta name="twitter:description" content="${esc(social)}" />
     <meta name="twitter:image" content="${imagen}" />
+
+    <script type="application/ld+json">${jsonLd}</script>
 
     <script type="module" src="/src/proyecto.ts"></script>
   </head>

@@ -52,8 +52,8 @@ app.innerHTML = /* HTML */ `
         </h1>
 
         <p class="service-hero-text" data-animate style="--delay: 200ms">
-          Diseño y desarrollo herramientas web para gestionar reservas,
-          organizar datos y facilitar procesos que actualmente requieren
+          Diseño y desarrollo herramientas web desde Ciutadella de Menorca
+          para gestionar reservas, organizar datos y facilitar procesos que actualmente requieren
           demasiado tiempo o trabajo manual.
         </p>
 

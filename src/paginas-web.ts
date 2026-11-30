@@ -52,8 +52,8 @@ app.innerHTML = /* HTML */ `
         </h1>
 
         <p class="service-hero-text" data-animate style="--delay: 200ms">
-          Diseño y desarrollo de páginas web para pequeñas empresas y
-          profesionales que necesitan explicar lo que hacen, transmitir
+          Diseño y desarrollo de páginas web desde Ciutadella de Menorca
+          para pequeñas empresas y profesionales que necesitan explicar lo que hacen, transmitir
           confianza y facilitar que nuevos clientes contacten con ellos.
         </p>
 

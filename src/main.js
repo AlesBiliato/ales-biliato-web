@@ -8,7 +8,7 @@ import { renderTarjeta } from "./proyectos-ui";
 document.querySelector("#app").innerHTML = /* HTML */ `
   <header class="site-header">
     <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.png" alt="" />
+      <img src="/logos/ales-biliato-logo-horizontal.png" alt="Ales Biliato" />
     </a>
 
     <button
@@ -36,10 +36,11 @@ document.querySelector("#app").innerHTML = /* HTML */ `
           <span class="hero-badge-dot" aria-hidden="true"></span>
           Disponible para nuevos proyectos
         </a>
-        <h1 data-animate>Páginas web claras, modernas y profesionales.</h1>
+        <h1 data-animate>Diseño web en Menorca: páginas claras, modernas y profesionales.</h1>
         <p class="hero-text" data-animate style="--delay: 150ms">
           Diseño y desarrollo de páginas web para pequeñas empresas y
-          profesionales que quieren mejorar su presencia digital.
+          profesionales de Menorca y de toda España que quieren mejorar su
+          presencia digital.
         </p>
 
         <div class="hero-actions" data-animate style="--delay: 300ms">
@@ -118,8 +119,10 @@ document.querySelector("#app").innerHTML = /* HTML */ `
 
         <div class="about-content">
           <p>
-            Soy Alessandro Biliato. Diseño y desarrollo páginas web y
-            aplicaciones pensadas para ser claras, útiles y fáciles de usar.
+            Soy Alessandro Biliato y trabajo desde Ciutadella de Menorca.
+            Diseño y desarrollo páginas web y aplicaciones pensadas para ser
+            claras, útiles y fáciles de usar, tanto para negocios de la isla
+            como para clientes de toda España.
           </p>
 
           <p>
