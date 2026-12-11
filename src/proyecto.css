@@ -54,13 +54,6 @@
   max-width: none;
 }
 
-.project-hero-text {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 .project-hero-content .button {
   margin-top: var(--espacio-s);
 }
@@ -116,18 +109,12 @@
 }
 
 .project-two-columns h2 {
-  max-width: 800px;
+  max-width: var(--ancho-titulo);
   margin: 0;
 }
 
 .project-copy {
   max-width: 620px;
-}
-
-.project-copy p {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
 }
 
 .project-copy .button {
@@ -137,10 +124,6 @@
 /* ==================================================
    5. SOLUCIÓN Y FUNCIONALIDADES
 ================================================== */
-
-.project-solution > h2 {
-  max-width: 850px;
-}
 
 .project-feature-grid {
   display: grid;
@@ -152,9 +135,6 @@
 .project-feature {
   min-height: 180px;
   padding: var(--espacio-m);
-  border: 1px solid var(--color-borde);
-  border-radius: 1rem;
-  background: var(--color-superficie);
 }
 
 .project-feature h3 {
@@ -182,7 +162,7 @@
   width: min(100%, 1000px);
   margin-inline: auto;
   border: 1px solid var(--color-borde);
-  border-radius: 1rem;
+  border-radius: var(--radio);
   background: var(--color-texto);
   box-shadow: 0 24px 60px rgb(23 23 23 / 12%);
 }
@@ -242,13 +222,6 @@
   max-width: 720px;
 }
 
-.project-responsive-content p:not(.eyebrow) {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 .project-responsive--device-group {
   grid-template-columns: minmax(320px, 0.7fr) minmax(500px, 1.3fr);
   gap: clamp(var(--espacio-bloque), 6vw, var(--espacio-xxl));
@@ -265,28 +238,6 @@
 /* ==================================================
    8. LLAMADA A LA ACCIÓN
 ================================================== */
-
-.project-cta {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.project-cta h2 {
-  max-width: 850px;
-}
-
-.project-cta > p:not(.eyebrow) {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
-.project-cta .button {
-  margin-top: var(--espacio-s);
-}
 
 /* ==================================================
    9. RESPONSIVE
@@ -321,10 +272,6 @@
 
   .project-breadcrumb {
     margin-bottom: var(--espacio-xl);
-  }
-
-  .project-hero-text {
-    font-size: var(--texto-normal);
   }
 
   .project-details,

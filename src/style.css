@@ -65,6 +65,11 @@
   --interlineado-texto: 1.6;
   --interlineado-titulo: 1.15;
   --ancho-texto: 65ch; /* largo máximo de los párrafos */
+  --ancho-titulo: 850px; /* largo máximo de los títulos de sección */
+
+  /* Esquinas: iguales en toda la web */
+  --radio: 1rem; /* 16px: tarjetas, imágenes y campos */
+  --radio-pildora: 999px; /* botones e insignia */
 
   font-family: var(--letra-texto);
   color: var(--color-texto);
@@ -250,7 +255,7 @@ h2 {
   font-weight: 600;
   background: rgb(255 255 255 / 55%);
   border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
 }
 
 .hero-badge-dot {
@@ -305,13 +310,6 @@ h2 {
   }
 }
 
-.hero-text {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -334,10 +332,12 @@ h2 {
   overflow: hidden;
   isolation: isolate;
   color: var(--color-texto);
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   background: var(--glass);
   border: 1px solid rgb(255 255 255 / 80%);
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   -webkit-backdrop-filter: blur(14px) saturate(1.8);
   backdrop-filter: blur(14px) saturate(1.8);
   box-shadow:
@@ -358,7 +358,7 @@ h2 {
   position: absolute;
   inset: 1px 6% 52%;
   z-index: -1;
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   background: linear-gradient(
     to bottom,
     rgb(255 255 255 / 70%),
@@ -446,7 +446,7 @@ h2 {
   display: inline-block;
   padding: var(--espacio-s) var(--espacio-m);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -455,6 +455,131 @@ h2 {
 .nav-button:hover {
   transform: translateY(-3px);
   box-shadow: var(--sombra-flotante);
+}
+
+/* ==================================================
+   5b. PIEZAS REUTILIZABLES (CLAUDE.md, Parte 2)
+   Cada pieza se define una sola vez aquí. Las clases de cada sección solo
+   añaden lo que las distingue (tamaño mínimo, imagen, rejilla…).
+================================================== */
+
+/* Tarjeta: mismo borde, fondo y esquinas en todas sus variantes */
+.project-card,
+.service-card,
+.service-feature,
+.project-feature,
+.choice-card,
+.contact-form {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+/* Tarjeta que es un enlace: se levanta al pasar el ratón */
+.project-card,
+.service-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card:hover,
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* Párrafo de apoyo: el texto gris que acompaña a un título */
+.hero-text,
+.about-content p,
+.contact-intro p,
+.service-hero-text,
+.service-introduction-grid p,
+.service-project-content p:not(.eyebrow),
+.service-example-content > p:not(.eyebrow),
+.service-cta > p:not(.eyebrow),
+.project-hero-text,
+.project-copy p,
+.project-responsive-content p:not(.eyebrow),
+.project-cta > p:not(.eyebrow),
+.questionnaire-main > p:last-child,
+.questionnaire-lead,
+.questionnaire-success > p:not(.eyebrow),
+.step-description {
+  max-width: var(--ancho-texto);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-normal);
+  line-height: var(--interlineado-texto);
+}
+
+/* Título de sección: el mismo largo máximo en todas las secciones */
+.section > h2 {
+  max-width: var(--ancho-titulo);
+}
+
+/* Llamada final (páginas de servicio y de proyecto) */
+.service-cta,
+.project-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.service-cta .button,
+.project-cta .button {
+  margin-top: var(--espacio-s);
+}
+
+/* Lista con filete superior (público y proceso) */
+.service-audience-grid article,
+.service-process-grid article {
+  padding-top: var(--espacio-m);
+  border-top: 1px solid var(--color-texto);
+}
+
+/* Campo de formulario: el mismo en el contacto y en el cuestionario */
+.contact-form input:not([type="hidden"]),
+.contact-form textarea,
+.question-step input:not([type="radio"]):not([type="checkbox"]),
+.question-step textarea {
+  width: 100%;
+  padding: var(--espacio-s);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  font: inherit;
+}
+
+.contact-form textarea,
+.question-step textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.question-step input:focus-visible,
+.question-step textarea:focus-visible {
+  outline: 2px solid var(--color-marca);
+  outline-offset: 2px;
+}
+
+/* Etiqueta pegada a su campo */
+.contact-form label,
+.question-step label {
+  display: grid;
+  gap: var(--espacio-xs);
+  font-weight: 600;
+}
+
+/* Botón desactivado (envío en curso) */
+.button:disabled,
+.button:disabled:hover {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ==================================================
@@ -480,17 +605,6 @@ h2 {
 
 .project-card {
   overflow: hidden;
-  border: 1px solid var(--color-borde);
-  border-radius: 1rem;
-  background: var(--color-superficie);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--sombra-tarjeta);
 }
 
 .project-card > img {
@@ -549,17 +663,6 @@ h2 {
 .service-card {
   min-height: 260px;
   padding: var(--espacio-m);
-  border: 1px solid var(--color-borde);
-  border-radius: 1rem;
-  background: var(--color-superficie);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--sombra-tarjeta);
 }
 
 .service-card:focus-visible {
@@ -572,7 +675,7 @@ h2 {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 0.6rem;
+  border-radius: var(--radio);
 }
 
 .service-card span {
@@ -651,12 +754,6 @@ h2 {
 
 .about-content {
   max-width: var(--ancho-texto);
-}
-
-.about-content p {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
 }
 
 /* ==================================================
@@ -944,9 +1041,11 @@ html.js-anim .section-line[data-animate].is-visible {
 
   .menu-toggle {
     display: block;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding: var(--espacio-xs) var(--espacio-s);
     border: 1px solid var(--color-texto);
-    border-radius: 0.5rem;
+    border-radius: var(--radio);
     color: var(--color-texto);
     background: transparent;
     font-size: 1.5rem;
@@ -991,7 +1090,7 @@ html.js-anim .section-line[data-animate].is-visible {
     gap: var(--espacio-xs);
     padding: var(--espacio-s);
     border: 1px solid var(--color-borde);
-    border-radius: 1rem;
+    border-radius: var(--radio);
     background: var(--color-fondo);
     box-shadow: 0 8px 18px rgb(23 23 23 / 15%);
   }
@@ -1026,15 +1125,8 @@ html.js-anim .section-line[data-animate].is-visible {
 }
 
 .contact-intro h2 {
-  max-width: 650px;
+  max-width: var(--ancho-titulo);
   margin-bottom: var(--espacio-s);
-}
-
-.contact-intro p {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
 }
 
 .contact-intro {
@@ -1046,7 +1138,7 @@ html.js-anim .section-line[data-animate].is-visible {
 
 .contact-option h2,
 .contact-option h3 {
-  max-width: 650px;
+  max-width: var(--ancho-titulo);
 }
 
 .contact-option h3 {
@@ -1070,49 +1162,17 @@ html.js-anim .section-line[data-animate].is-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--espacio-m);
   padding: clamp(var(--espacio-m), 3vw, var(--espacio-l));
-  border: 1px solid var(--color-borde);
-  border-radius: 1rem;
-  background: var(--color-superficie);
   align-self: center;
   grid-area: form;
-}
-
-.contact-form label {
-  display: grid;
-  gap: var(--espacio-xs);
-  font-weight: 600;
-}
-
-.contact-form input:not([type="hidden"]),
-.contact-form textarea {
-  width: 100%;
-  padding: var(--espacio-s);
-  border: 1px solid var(--color-borde);
-  border-radius: 0.75rem;
-  color: var(--color-texto);
-  background: var(--color-fondo);
-  font: inherit;
 }
 
 .contact-form-message {
   grid-column: 1 / -1;
 }
 
-.contact-form textarea {
-  resize: vertical;
-}
-
-.contact-form input:focus-visible,
-.contact-form textarea:focus-visible {
-  outline: 2px solid var(--color-marca);
-  outline-offset: 2px;
-}
-
 .contact-form button {
   grid-column: 1 / -1;
   justify-self: start;
-  font: inherit;
-  cursor: pointer;
 }
 
 .contact-privacy {
@@ -1156,13 +1216,6 @@ html.js-anim .section-line[data-animate].is-visible {
   display: none;
 }
 
-.contact-form button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-  transform: none;
-  box-shadow: none;
-}
-
 /* ==================================================
    13. FOOTER
 ================================================== */
@@ -1193,7 +1246,7 @@ html.js-anim .section-line[data-animate].is-visible {
   bottom: 1.5rem;
   z-index: 20;
   border: 1px solid var(--color-borde);
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   color: var(--color-texto);
   background: var(--color-superficie);
   box-shadow: 0 6px 18px rgb(23 23 23 / 12%);

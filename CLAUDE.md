@@ -183,6 +183,7 @@ Mira la web como un desconocido y aplica estas tres pruebas:
   --espacio-xxl: 96px;     /* secciones muy destacadas */
 
   --ancho-texto: 65ch;     /* largo máximo de los párrafos */
+  --ancho-titulo: 850px;   /* largo máximo de los títulos de sección */
   --radio: 16px;           /* tarjetas, imágenes y campos */
   --radio-pildora: 999px;  /* botones e insignia */
 }
@@ -201,6 +202,8 @@ Mira la web como un desconocido y aplica estas tres pruebas:
 | Párrafo de apoyo | única | `--texto-normal`, `--color-texto-suave`, `--ancho-texto`. Sustituye a las 7 versiones actuales. |
 | CTA final | única | Una sola pieza para páginas de servicio y de proyecto. |
 | Formulario | contacto / cuestionario | Mismo campo en los dos. Etiqueta pegada a su campo, errores con texto. |
+
+> Cada pieza está definida una sola vez en la sección «5b. Piezas reutilizables» de `src/style.css`. Las clases de cada página solo añaden lo que las distingue (tamaño mínimo, rejilla…). Si hace falta una pieza nueva, se añade ahí y no en la hoja de la página.
 
 ---
 

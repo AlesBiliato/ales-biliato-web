@@ -24,18 +24,11 @@
   max-width: none;
 }
 
-.service-hero-text {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 .service-hero-visual img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 1rem;
+  border-radius: var(--radio);
   object-fit: cover;
 }
 
@@ -52,7 +45,7 @@
 }
 
 .service-introduction-grid h2 {
-  max-width: 760px;
+  max-width: var(--ancho-titulo);
   margin: 0;
 }
 
@@ -60,19 +53,9 @@
   max-width: 600px;
 }
 
-.service-introduction-grid p {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 /* ==================================================
    3. CARACTERÍSTICAS DEL SERVICIO
 ================================================== */
-
-.service-includes > h2 {
-  max-width: 850px;
-}
 
 .service-feature-grid {
   display: grid;
@@ -84,9 +67,6 @@
 .service-feature {
   min-height: 280px;
   padding: var(--espacio-m);
-  border: 1px solid var(--color-borde);
-  border-radius: 1rem;
-  background: var(--color-superficie);
 }
 
 .service-feature-number {
@@ -127,20 +107,11 @@
    4. TIPOS DE CLIENTE
 ================================================== */
 
-.service-audience > h2 {
-  max-width: 850px;
-}
-
 .service-audience-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--espacio-l);
   margin-top: var(--espacio-bloque);
-}
-
-.service-audience-grid article {
-  padding-top: var(--espacio-m);
-  border-top: 1px solid var(--color-texto);
 }
 
 .service-audience-grid h3 {
@@ -167,12 +138,6 @@
   max-width: 560px;
 }
 
-.service-project-content p:not(.eyebrow) {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 .service-project-content .button {
   margin-top: var(--espacio-s);
 }
@@ -184,10 +149,6 @@
   justify-self: center;
   object-fit: contain;
   filter: drop-shadow(0 24px 45px rgb(23 23 23 / 14%));
-}
-
-.service-examples > h2 {
-  max-width: 850px;
 }
 
 .service-example-list {
@@ -224,12 +185,6 @@
   line-height: var(--interlineado-titulo);
 }
 
-.service-example-content > p:not(.eyebrow) {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
 .service-example-content .button {
   margin-top: var(--espacio-s);
 }
@@ -237,7 +192,7 @@
 .service-example-visual {
   overflow: hidden;
   border: 1px solid var(--color-borde);
-  border-radius: 1rem;
+  border-radius: var(--radio);
   background: var(--color-superficie);
   box-shadow: 0 24px 60px rgb(23 23 23 / 12%);
 }
@@ -252,47 +207,15 @@
    6. LLAMADA A LA ACCIÓN
 ================================================== */
 
-.service-cta {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.service-cta h2 {
-  max-width: 850px;
-}
-
-.service-cta > p:not(.eyebrow) {
-  max-width: var(--ancho-texto);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-normal);
-  line-height: var(--interlineado-texto);
-}
-
-.service-cta .button {
-  margin-top: var(--espacio-s);
-}
-
 /* ==================================================
    6B. PROCESO Y PREGUNTAS FRECUENTES
 ================================================== */
-
-.service-process > h2,
-.service-faq > h2 {
-  max-width: 850px;
-}
 
 .service-process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--espacio-l);
   margin-top: var(--espacio-bloque);
-}
-
-.service-process-grid article {
-  padding-top: var(--espacio-m);
-  border-top: 1px solid var(--color-texto);
 }
 
 .service-step-label {
@@ -413,10 +336,6 @@
 @media (max-width: 700px) {
   .service-hero {
     padding: var(--espacio-xl) var(--gutter);
-  }
-
-  .service-hero-text {
-    font-size: var(--texto-normal);
   }
 
   .service-hero .hero-actions {
