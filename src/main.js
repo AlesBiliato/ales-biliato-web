@@ -1,38 +1,13 @@
 import "./style.css";
 import { initReveal } from "./reveal";
 import { initTheme } from "./theme";
+import { renderCabecera } from "./cabecera";
 import { initScrollUI } from "./scroll-ui";
 import proyectos from "virtual:proyectos";
 import { renderTarjeta } from "./proyectos-ui";
 
 document.querySelector("#app").innerHTML = /* HTML */ `
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img
-        src="/logos/ales-biliato-logo-horizontal.webp"
-        alt="Ales Biliato"
-        width="600"
-        height="240"
-      />
-    </a>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label="Abrir menú"
-      aria-controls="main-nav"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
-
-    <nav class="main-nav" id="main-nav">
-      <a class="nav-button" href="#proyectos">Proyectos</a>
-      <a class="nav-button" href="#servicios">Servicios</a>
-      <a class="nav-button" href="#sobre-mi">Sobre mí</a>
-      <a class="nav-button" href="#contacto">Contacto</a>
-    </nav>
-  </header>
+  ${renderCabecera(true)}
 
   <main>
     <section class="hero">
