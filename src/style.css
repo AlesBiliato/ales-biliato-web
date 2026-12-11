@@ -21,6 +21,7 @@
   --color-texto: #171717;
   --color-texto-suave: #5f5f5a;
   --color-borde: #d8d8d2;
+  --color-borde-campo: #8a8a84; /* borde de los campos: 3,35:1 sobre la superficie */
 
   /* Marca (30 %): enlaces, números, foco, selección */
   --color-marca: #0f2457;
@@ -581,7 +582,7 @@ h2 {
 .question-step textarea {
   width: 100%;
   padding: var(--espacio-s);
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--color-borde-campo);
   border-radius: var(--radio);
   color: var(--color-texto);
   background: var(--color-superficie);

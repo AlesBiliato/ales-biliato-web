@@ -124,6 +124,7 @@ Mira la web como un desconocido y aplica estas tres pruebas:
   --color-texto: #171717;          /* casi negro (ya existe) */
   --color-texto-suave: #5F5F5A;    /* texto de apoyo, ~5.9:1 sobre el fondo */
   --color-borde: #D8D8D2;          /* (ya existe) */
+  --color-borde-campo: #8A8A84;    /* borde de los campos de formulario, 3,35:1 sobre la superficie (WCAG 1.4.11) */
 
   /* Marca (30 %) */
   --color-marca: #0F2457;          /* azul oscuro: enlaces, números, foco, bordes seleccionados (~13:1) */
