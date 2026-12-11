@@ -341,13 +341,13 @@ app.innerHTML = /* HTML */ `
         adaptada a tu proyecto.
       </p>
 
-      <div class="hero-actions">
-        <a class="button button-primary" href="/cuestionario/">
-          Completar cuestionario
-        </a>
+      <a class="button button-primary" href="/#contacto">
+        Cuéntame tu proyecto
+      </a>
 
-        <a class="button button-secondary" href="/#contacto"> Contactar </a>
-      </div>
+      <a class="link-discreto" href="/cuestionario/">
+        Completar cuestionario →
+      </a>
     </section>
   </main>
 
