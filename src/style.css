@@ -101,6 +101,27 @@
   pointer-events: none;
 }
 
+/* En móvil no se dibuja WebGL (pesa demasiado): el sol de arriba a la derecha
+   es un degradado estático con los mismos colores que los rayos. */
+@media (max-width: 700px) {
+  .page-rays {
+    background:
+      radial-gradient(
+        120% 70% at 100% 0%,
+        rgb(255 196 107 / 0.35),
+        transparent 70%
+      ),
+      conic-gradient(
+        from 200deg at 100% 0%,
+        transparent 0deg,
+        rgb(150 200 255 / 0.28) 25deg,
+        transparent 45deg,
+        rgb(255 196 107 / 0.2) 65deg,
+        transparent 90deg
+      );
+  }
+}
+
 html {
   scroll-behavior: smooth;
   overflow-anchor: none;
