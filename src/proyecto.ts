@@ -6,6 +6,7 @@ import proyectos from "virtual:proyectos";
 import type { Proyecto } from "virtual:proyectos";
 import { initReveal } from "./reveal";
 import { initTheme } from "./theme";
+import { renderCabecera } from "./cabecera";
 import { initScrollUI } from "./scroll-ui";
 import {
   esc,
@@ -212,28 +213,7 @@ function llamadaFinal(p: Proyecto): string {
 }
 
 app.innerHTML = /* HTML */ `
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.webp" alt="Ales Biliato" />
-    </a>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label="Abrir menú"
-      aria-controls="main-nav"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
-
-    <nav class="main-nav" id="main-nav">
-      <a class="nav-button" href="/#proyectos">Proyectos</a>
-      <a class="nav-button" href="/#servicios">Servicios</a>
-      <a class="nav-button" href="/#sobre-mi">Sobre mí</a>
-      <a class="nav-button" href="/#contacto">Contacto</a>
-    </nav>
-  </header>
+  ${renderCabecera()}
 
   <main>
     ${cabecera(proyecto)} ${dosColumnas("project-overview", "El proyecto", proyecto.proyecto)}

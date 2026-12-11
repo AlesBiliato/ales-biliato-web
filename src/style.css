@@ -2,22 +2,96 @@
    1. CONFIGURACIÓN GLOBAL
 ================================================== */
 
+/* Inter variable, subconjunto latino (incluye tildes, ñ, ¿ ¡, comillas y €).
+   Se sirve desde /public/fonts; licencia en Inter-LICENSE.txt. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
 :root {
-  --color-text: #171717;
-  --color-muted: #666;
-  --color-border: #d8d8d2;
-  --color-background: #f5f5f2;
-  --color-surface: #fff;
+  /* Colores del sistema (CLAUDE.md, Parte 2), nombrados por su papel */
+
+  /* Base (60 %) */
+  --color-fondo: #f5f5f2;
+  --color-superficie: #fbfbf9;
+  --color-texto: #171717;
+  --color-texto-suave: #5f5f5a;
+  --color-borde: #d8d8d2;
+  --color-borde-campo: #8a8a84; /* borde de los campos: 3,35:1 sobre la superficie */
+
+  /* Marca (30 %): enlaces, números, foco, selección */
+  --color-marca: #0f2457;
+
+  /* Acento (10 %): solo el botón principal */
+  --color-accion: #f2a43a;
+  --color-accion-hover: #e0902a;
+  --color-sobre-accion: #0f2457;
+
+  /* Avisos (siempre con texto o icono) */
+  --color-exito: #1f7a3f;
+  --color-error: #b42318;
+  --color-atencion: #946200;
+
+  /* Sombras que se repiten */
+  --sombra-tarjeta: 0 12px 24px rgb(23 23 23 / 30%);
+  --sombra-flotante: 0 8px 18px rgb(23 23 23 / 30%);
 
   /* Margen lateral: 5vw, pero el contenido no pasa de 1500px de ancho */
   --gutter: max(5vw, calc((100vw - 1500px) / 2));
-  --font-size-h1: clamp(2rem, 3.5vw, 5.5rem);
 
-  font-family: Inter, system-ui, sans-serif;
-  color: var(--color-text);
-  background: var(--color-background);
+  /* Letras del sistema (CLAUDE.md, Parte 2): una sola familia, Inter */
+  --letra-titulos: Inter, system-ui, sans-serif;
+  --letra-texto: Inter, system-ui, sans-serif;
+
+  /* Escalera de 5 tamaños (en rem, para respetar el tamaño que elija el usuario) */
+  --texto-titular: 3.5rem; /* 56px */
+  --texto-titulo: 2.25rem; /* 36px */
+  --texto-subtitulo: 1.375rem; /* 22px */
+  --texto-normal: 1.125rem; /* 18px */
+  --texto-pequeno: 0.875rem; /* 14px */
+
+  /* Espaciado (tabla del 8) */
+  --espacio-xs: 0.5rem; /* 8px: dentro de un grupo */
+  --espacio-s: 1rem; /* 16px: título-párrafo */
+  --espacio-m: 1.5rem; /* 24px: dentro de una tarjeta */
+  --espacio-l: 2rem; /* 32px: entre tarjetas */
+  --espacio-bloque: 3rem; /* 48px: título de sección → su contenido */
+  --espacio-xl: 4rem; /* 64px: entre secciones */
+  --espacio-xxl: 6rem; /* 96px: huecos muy destacados */
+
+  --interlineado-texto: 1.6;
+  --interlineado-titulo: 1.15;
+  --ancho-texto: 65ch; /* largo máximo de los párrafos */
+  --ancho-titulo: 850px; /* largo máximo de los títulos de sección */
+
+  /* Esquinas: iguales en toda la web */
+  --radio: 1rem; /* 16px: tarjetas, imágenes y campos */
+  --radio-pildora: 999px; /* botones e insignia */
+
+  font-family: var(--letra-texto);
+  color: var(--color-texto);
+  background: var(--color-fondo);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+/* En móvil la escalera baja un escalón */
+@media (max-width: 700px) {
+  :root {
+    --texto-titular: 2.25rem; /* 36px */
+    --texto-titulo: 1.75rem; /* 28px */
+    --texto-subtitulo: 1.25rem; /* 20px */
+    --texto-normal: 1.0625rem; /* 17px */
+
+    /* El espacio grande se reduce a la mitad */
+    --espacio-bloque: 2rem; /* 32px */
+    --espacio-xl: 2rem; /* 32px */
+    --espacio-xxl: 3rem; /* 48px */
+  }
 }
 
 /* Rayos de luz fijos de fondo (se crean en theme.ts) */
@@ -26,6 +100,27 @@
   inset: 0;
   z-index: -1; /* detrás de todo el texto, cabecera incluida */
   pointer-events: none;
+}
+
+/* En móvil no se dibuja WebGL (pesa demasiado): el sol de arriba a la derecha
+   es un degradado estático con los mismos colores que los rayos. */
+@media (max-width: 700px) {
+  .page-rays {
+    background:
+      radial-gradient(
+        120% 70% at 100% 0%,
+        rgb(255 196 107 / 0.35),
+        transparent 70%
+      ),
+      conic-gradient(
+        from 200deg at 100% 0%,
+        transparent 0deg,
+        rgb(150 200 255 / 0.28) 25deg,
+        transparent 45deg,
+        rgb(255 196 107 / 0.2) 65deg,
+        transparent 90deg
+      );
+  }
 }
 
 html {
@@ -40,6 +135,8 @@ html {
 
 body {
   margin: 0;
+  font-size: var(--texto-normal);
+  line-height: var(--interlineado-texto);
 }
 
 a {
@@ -58,20 +155,34 @@ p {
   margin-top: 0;
 }
 
+h2,
+h3,
+p {
+  margin-bottom: var(--espacio-s);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--letra-titulos);
+  font-weight: 700;
+  line-height: var(--interlineado-titulo);
+}
+
 h1 {
   max-width: 800px;
-  margin-bottom: 1rem;
-  font-size: var(--font-size-h1);
-  line-height: 1.1;
+  margin-bottom: var(--espacio-s);
+  font-size: var(--texto-titular);
 }
 
 h2 {
-  font-size: clamp(2rem, 3vw, 4rem);
+  font-size: var(--texto-titulo);
 }
 
 .eyebrow {
-  color: var(--color-muted);
-  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -87,7 +198,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.75rem var(--gutter);
+  padding: var(--espacio-s) var(--gutter);
   background: transparent; /* arriba del todo se ve el sol detrás */
   transition:
     padding 0.3s ease,
@@ -95,8 +206,8 @@ h2 {
 }
 
 .site-header.is-scrolled {
-  padding-block: 0.45rem;
-  background: rgb(245 245 242 / 55%);
+  padding-block: var(--espacio-xs);
+  background: color-mix(in srgb, var(--color-fondo) 55%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -112,7 +223,7 @@ h2 {
   left: var(--gutter);
   right: var(--gutter);
   height: 1px;
-  background: var(--color-border);
+  background: var(--color-borde);
 }
 
 .brand {
@@ -131,7 +242,7 @@ h2 {
 .main-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: var(--espacio-xs);
 }
 
 .menu-toggle {
@@ -145,10 +256,10 @@ h2 {
 .hero {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: calc(100svh - 16rem);
-  padding: 1rem var(--gutter);
-  text-align: center;
+  padding: var(--espacio-s) var(--gutter);
+  text-align: left;
 }
 
 .hero-content {
@@ -158,18 +269,15 @@ h2 {
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  padding: 0.5rem 1rem;
-  color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: 500;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-l);
+  padding: var(--espacio-xs) var(--espacio-s);
+  color: var(--color-texto);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
   background: rgb(255 255 255 / 55%);
   border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 999px;
-  -webkit-backdrop-filter: blur(12px) saturate(1.6);
-  backdrop-filter: blur(12px) saturate(1.6);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+  border-radius: var(--radio-pildora);
 }
 
 .hero-badge-dot {
@@ -177,7 +285,7 @@ h2 {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--color-exito);
 }
 
 .hero-badge-dot::after {
@@ -185,8 +293,8 @@ h2 {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #22c55e;
-  animation: badge-pulse 1.8s ease-out infinite;
+  background: var(--color-exito);
+  animation: badge-pulse 1.8s ease-out 3;
 }
 
 @keyframes badge-pulse {
@@ -203,13 +311,11 @@ h2 {
 
 .hero h1 {
   max-width: 1200px;
-  margin-right: auto;
-  margin-left: auto;
-  font-size: clamp(2.5rem, 4.3vw, 4.5rem);
 }
 
-/* En escritorio el título siempre se reparte en las mismas dos líneas y solo
-   cambia el tamaño de la letra, que escala con el ancho de la pantalla. */
+/* En escritorio el título se reparte en dos líneas (una por frase). El tamaño
+   es fijo (--texto-titular), así que solo se fuerza una línea por frase cuando
+   cabe entera; en pantallas más estrechas la frase larga baja a otra línea. */
 @media (min-width: 901px) {
   .hero h1 {
     max-width: none;
@@ -217,30 +323,21 @@ h2 {
 
   .hero h1 .hero-line {
     display: block;
-    white-space: nowrap;
-  }
-
-  .hero h1 .hero-line:first-child {
-    font-size: 1.45em;
-    line-height: 1.1;
   }
 }
 
-.hero-text {
-  max-width: 600px;
-  margin-right: auto;
-  margin-left: auto;
-  color: var(--color-muted);
-  font-size: 1.2rem;
-  line-height: 1.6;
+@media (min-width: 1360px) {
+  .hero h1 .hero-line {
+    white-space: nowrap;
+  }
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 2rem;
+  justify-content: flex-start;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-l);
 }
 
 /* ==================================================
@@ -253,21 +350,23 @@ h2 {
   --my: 0%;
   position: relative;
   display: inline-block;
-  padding: 0.9rem 1.5rem;
+  padding: var(--espacio-s) var(--espacio-m);
   overflow: hidden;
   isolation: isolate;
-  color: var(--color-text);
-  font-weight: 500;
+  color: var(--color-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
   background: var(--glass);
   border: 1px solid rgb(255 255 255 / 80%);
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   -webkit-backdrop-filter: blur(14px) saturate(1.8);
   backdrop-filter: blur(14px) saturate(1.8);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 90%),
     inset 0 -10px 18px rgb(255 255 255 / 25%),
-    inset 0 0 0 1px rgb(0 0 0 / 6%),
-    0 8px 22px rgb(0 0 0 / 14%);
+    inset 0 0 0 1px rgb(23 23 23 / 6%),
+    0 8px 22px rgb(23 23 23 / 14%);
   transition:
     transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.3s ease,
@@ -281,7 +380,7 @@ h2 {
   position: absolute;
   inset: 1px 6% 52%;
   z-index: -1;
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   background: linear-gradient(
     to bottom,
     rgb(255 255 255 / 70%),
@@ -313,9 +412,9 @@ h2 {
   box-shadow:
     inset 0 1px 0 #fff,
     inset 0 -10px 20px rgb(255 255 255 / 35%),
-    inset 0 0 0 1px rgb(0 0 0 / 8%),
-    0 14px 30px rgb(0 0 0 / 20%),
-    0 0 26px rgb(120 170 255 / 30%);
+    inset 0 0 0 1px rgb(23 23 23 / 8%),
+    0 14px 30px rgb(23 23 23 / 20%),
+    0 0 26px color-mix(in srgb, var(--color-marca) 22%, transparent);
 }
 
 .button:hover::after,
@@ -327,22 +426,64 @@ h2 {
   transform: translateY(0) scale(0.98);
 }
 
-/* Primario: cristal más denso y con tinte azulado */
+/* Secundario: el mismo cristal, con menos brillo y sombra para que no
+   compita con el primario. */
+.button-secondary {
+  --glass: rgb(255 255 255 / 22%);
+  border-color: rgb(255 255 255 / 55%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 60%),
+    inset 0 0 0 1px rgb(23 23 23 / 8%),
+    0 4px 12px rgb(23 23 23 / 8%);
+}
+
+.button-secondary::before {
+  opacity: 0.4;
+}
+
+/* Primario: ámbar sólido, el único color fuerte de la pantalla.
+   El secundario conserva el cristal de .button. */
 .button-primary {
-  --glass: rgb(110 160 255 / 30%);
-  color: #0f2457;
+  --glass: var(--color-accion);
+  color: var(--color-sobre-accion);
+  border-color: transparent;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  --glass: var(--color-accion-hover);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 60%),
+    inset 0 -10px 20px rgb(255 255 255 / 20%),
+    inset 0 0 0 1px rgb(23 23 23 / 8%),
+    0 14px 30px rgb(23 23 23 / 20%),
+    0 0 26px color-mix(in srgb, var(--color-accion) 50%, transparent);
 }
 
 .button:focus-visible {
-  outline: 3px solid #6aa9ff;
+  outline: 3px solid var(--color-marca);
   outline-offset: 4px;
+}
+
+/* Enlace discreto: acción de apoyo que no compite con el botón principal */
+.link-discreto {
+  display: inline-block;
+  color: var(--color-marca);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link-discreto:hover {
+  text-decoration-thickness: 2px;
 }
 
 .nav-button {
   display: inline-block;
-  padding: 1rem 1.5rem;
+  padding: var(--espacio-s) var(--espacio-m);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radio-pildora);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -350,7 +491,136 @@ h2 {
 
 .nav-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgb(0 0 0 / 30%);
+  box-shadow: var(--sombra-flotante);
+}
+
+/* ==================================================
+   5b. PIEZAS REUTILIZABLES (CLAUDE.md, Parte 2)
+   Cada pieza se define una sola vez aquí. Las clases de cada sección solo
+   añaden lo que las distingue (tamaño mínimo, imagen, rejilla…).
+================================================== */
+
+/* Tarjeta: mismo borde, fondo y esquinas en todas sus variantes */
+.project-card,
+.service-card,
+.service-feature,
+.project-feature,
+.choice-card,
+.contact-form {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+/* Tarjeta que es un enlace: se levanta al pasar el ratón */
+.project-card,
+.service-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card:hover,
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* Párrafo de apoyo: el texto gris que acompaña a un título */
+.hero-text,
+.about-content p,
+.contact-intro p,
+.service-hero-text,
+.service-introduction-grid p,
+.service-project-content p:not(.eyebrow),
+.service-example-content > p:not(.eyebrow),
+.service-cta > p:not(.eyebrow),
+.project-hero-text,
+.project-copy p,
+.project-responsive-content p:not(.eyebrow),
+.project-cta > p:not(.eyebrow),
+.questionnaire-main > p:last-child,
+.questionnaire-lead,
+.questionnaire-success > p:not(.eyebrow),
+.step-description {
+  max-width: var(--ancho-texto);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-normal);
+  line-height: var(--interlineado-texto);
+}
+
+/* Título de sección: el mismo largo máximo en todas las secciones */
+.section > h2 {
+  max-width: var(--ancho-titulo);
+}
+
+/* Llamada final (páginas de servicio y de proyecto) */
+.service-cta,
+.project-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.service-cta .button,
+.project-cta .button {
+  margin-top: var(--espacio-s);
+}
+
+.service-cta .link-discreto {
+  margin-top: var(--espacio-m);
+}
+
+/* Lista con filete superior (público y proceso) */
+.service-audience-grid article,
+.service-process-grid article {
+  padding-top: var(--espacio-m);
+  border-top: 1px solid var(--color-texto);
+}
+
+/* Campo de formulario: el mismo en el contacto y en el cuestionario */
+.contact-form input:not([type="hidden"]),
+.contact-form textarea,
+.question-step input:not([type="radio"]):not([type="checkbox"]),
+.question-step textarea {
+  width: 100%;
+  padding: var(--espacio-s);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  font: inherit;
+}
+
+.contact-form textarea,
+.question-step textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.question-step input:focus-visible,
+.question-step textarea:focus-visible {
+  outline: 2px solid var(--color-marca);
+  outline-offset: 2px;
+}
+
+/* Etiqueta pegada a su campo */
+.contact-form label,
+.question-step label {
+  display: grid;
+  gap: var(--espacio-xs);
+  font-weight: 600;
+}
+
+/* Botón desactivado (envío en curso) */
+.button:disabled,
+.button:disabled:hover {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ==================================================
@@ -359,8 +629,8 @@ h2 {
 
 .section {
   min-height: 50vh;
-  padding: 4rem var(--gutter);
-  border-top: 1px solid var(--color-border);
+  padding: var(--espacio-xl) var(--gutter);
+  border-top: 1px solid var(--color-borde);
 }
 
 /* ==================================================
@@ -370,23 +640,12 @@ h2 {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-top: 3rem;
+  gap: var(--espacio-l);
+  margin-top: var(--espacio-bloque);
 }
 
 .project-card {
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-surface);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgb(0 0 0 / 30%);
 }
 
 .project-card > img {
@@ -395,30 +654,30 @@ h2 {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   height: auto;
-  background-color: var(--color-background);
+  background-color: var(--color-fondo);
 }
 
 .project-info {
-  padding: 1.1rem 1.2rem 1.3rem;
+  padding: var(--espacio-m);
 }
 
 .project-type {
   margin: 0;
-  color: var(--color-muted);
-  font-size: 0.7rem;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
   text-transform: uppercase;
 }
 
 .project-info h3 {
-  margin: 0.5rem 0 0.6rem;
-  font-size: 1.25rem;
+  margin: var(--espacio-xs) 0 var(--espacio-xs);
+  font-size: var(--texto-subtitulo);
 }
 
 .project-description {
   margin: 0;
-  color: var(--color-muted);
-  font-size: 0.9rem;
-  line-height: 1.55;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
+  line-height: var(--interlineado-texto);
 }
 
 .project-link {
@@ -438,28 +697,17 @@ h2 {
 .services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 3rem;
+  gap: var(--espacio-l);
+  margin-top: var(--espacio-bloque);
 }
 
 .service-card {
   min-height: 260px;
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-surface);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgb(0 0 0 / 30%);
+  padding: var(--espacio-m);
 }
 
 .service-card:focus-visible {
-  outline: 3px solid var(--color-text);
+  outline: 3px solid var(--color-marca);
   outline-offset: 4px;
 }
 
@@ -468,22 +716,35 @@ h2 {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 0.6rem;
+  border-radius: var(--radio);
 }
 
 .service-card span {
   display: block;
-  margin-top: 1.25rem;
+  margin-top: var(--espacio-s);
 }
 
 .service-card h3 {
-  margin-top: 0.75rem;
-  font-size: 1.5rem;
+  margin-top: var(--espacio-s);
+  font-size: var(--texto-subtitulo);
 }
 
 .service-card p {
-  color: var(--color-muted);
-  line-height: 1.6;
+  color: var(--color-texto-suave);
+  line-height: var(--interlineado-texto);
+}
+
+/* Señal de que toda la tarjeta es un enlace */
+.service-card .service-link {
+  display: inline-block;
+  margin-top: 0;
+  font-weight: 600;
+  transition: transform 0.25s ease;
+}
+
+.service-card:hover .service-link,
+.service-card:focus-visible .service-link {
+  transform: translateX(4px);
 }
 
 /* ==================================================
@@ -500,14 +761,14 @@ h2 {
 .about-section > .eyebrow {
   position: relative;
   z-index: 1;
-  margin-bottom: 3rem;
+  margin-bottom: var(--espacio-bloque);
 }
 
 .about-grid {
   display: grid;
   flex: 1;
   grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  gap: var(--espacio-xl);
   align-items: center;
 }
 
@@ -521,7 +782,7 @@ h2 {
 }
 
 .about-text .about-content {
-  margin-top: 2rem;
+  margin-top: var(--espacio-l);
 }
 
 /* En escritorio el lienzo de la tarjeta cubre toda la sección (por detrás del
@@ -533,13 +794,7 @@ h2 {
 }
 
 .about-content {
-  max-width: 520px;
-}
-
-.about-content p {
-  color: var(--color-muted);
-  font-size: 1.15rem;
-  line-height: 1.7;
+  max-width: var(--ancho-texto);
 }
 
 /* ==================================================
@@ -570,7 +825,7 @@ html.js-anim [data-animate].is-visible {
 /* Línea del primer salto de sección: se dibuja de izquierda a derecha */
 .section-line {
   height: 1px;
-  background: var(--color-border);
+  background: var(--color-borde);
 }
 
 /* La línea animada ya hace de separador: se evita duplicarla con el borde */
@@ -602,7 +857,7 @@ html.js-anim .section-line[data-animate].is-visible {
   container-type: inline-size;
   width: 100%;
   aspect-ratio: 1586 / 992;
-  filter: drop-shadow(0 2cqw 3cqw rgb(0 0 0 / 22%));
+  filter: drop-shadow(0 2cqw 3cqw rgb(23 23 23 / 22%));
 }
 
 .device-scene img {
@@ -761,7 +1016,7 @@ html.js-anim .section-line[data-animate].is-visible {
 
 /* Tarjeta del home */
 .project-card > .device-scene {
-  background: var(--color-background);
+  background: var(--color-fondo);
   filter: none;
 }
 
@@ -822,15 +1077,17 @@ html.js-anim .section-line[data-animate].is-visible {
   .site-header {
     flex-direction: row;
     align-items: center;
-    gap: 1rem;
+    gap: var(--espacio-s);
   }
 
   .menu-toggle {
     display: block;
-    padding: 0.4rem 0.65rem;
-    border: 1px solid var(--color-text);
-    border-radius: 0.5rem;
-    color: var(--color-text);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: var(--espacio-xs) var(--espacio-s);
+    border: 1px solid var(--color-texto);
+    border-radius: var(--radio);
+    color: var(--color-texto);
     background: transparent;
     font-size: 1.5rem;
     line-height: 1;
@@ -838,12 +1095,12 @@ html.js-anim .section-line[data-animate].is-visible {
   }
 
   .hero {
-    padding: 1.5rem 1rem;
+    padding: var(--espacio-m) var(--gutter);
   }
 
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--espacio-s);
   }
 
   .about-section {
@@ -856,7 +1113,7 @@ html.js-anim .section-line[data-animate].is-visible {
     position: relative;
     inset: auto;
     height: 584px;
-    margin: 0 calc(var(--gutter) * -1) -4rem;
+    margin: 0 calc(var(--gutter) * -1) calc(var(--espacio-xl) * -1);
     /* La cinta aparece suavemente desde arriba en vez de cortarse en seco */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
@@ -870,13 +1127,13 @@ html.js-anim .section-line[data-animate].is-visible {
     left: var(--gutter);
     z-index: 10;
     flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    background: var(--color-background);
-    box-shadow: 0 8px 18px rgb(0 0 0 / 15%);
+    align-items: flex-start;
+    gap: var(--espacio-xs);
+    padding: var(--espacio-s);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-fondo);
+    box-shadow: 0 8px 18px rgb(23 23 23 / 15%);
   }
 
   .main-nav.is-open {
@@ -902,112 +1159,73 @@ html.js-anim .section-line[data-animate].is-visible {
   grid-template-areas:
     "intro form"
     "questionnaire form";
-  column-gap: clamp(2rem, 6vw, 7rem);
-  row-gap: 3rem;
+  column-gap: clamp(var(--espacio-l), 6vw, var(--espacio-xxl));
+  row-gap: var(--espacio-bloque);
   align-items: start;
-  margin-top: 3rem;
+  margin-top: var(--espacio-bloque);
 }
 
 .contact-intro h2 {
-  max-width: 650px;
-  margin-bottom: 1.5rem;
-}
-
-.contact-intro p {
-  max-width: 520px;
-  color: var(--color-muted);
-  font-size: 1.15rem;
-  line-height: 1.7;
+  max-width: var(--ancho-titulo);
+  margin-bottom: var(--espacio-s);
 }
 
 .contact-intro {
   grid-area: intro;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: var(--espacio-bloque);
 }
 
 .contact-option h2,
 .contact-option h3 {
-  max-width: 650px;
+  max-width: var(--ancho-titulo);
 }
 
 .contact-option h3 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
-  line-height: 1.15;
+  margin-bottom: var(--espacio-s);
+  font-size: var(--texto-subtitulo);
+  line-height: var(--interlineado-titulo);
 }
 
 .contact-questionnaire {
   grid-area: questionnaire;
-  padding-top: 3rem;
-  border-top: 1px solid var(--color-border);
+  padding-top: var(--espacio-bloque);
+  border-top: 1px solid var(--color-borde);
 }
 
-.contact-questionnaire .button {
-  margin-top: 1rem;
+.contact-questionnaire .link-discreto {
+  margin-top: var(--espacio-s);
 }
 
 .contact-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-surface);
+  gap: var(--espacio-m);
+  padding: clamp(var(--espacio-m), 3vw, var(--espacio-l));
   align-self: center;
   grid-area: form;
-}
-
-.contact-form label {
-  display: grid;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-
-.contact-form input:not([type="hidden"]),
-.contact-form textarea {
-  width: 100%;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  color: var(--color-text);
-  background: var(--color-background);
-  font: inherit;
 }
 
 .contact-form-message {
   grid-column: 1 / -1;
 }
 
-.contact-form textarea {
-  resize: vertical;
-}
-
-.contact-form input:focus-visible,
-.contact-form textarea:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-}
-
 .contact-form button {
   grid-column: 1 / -1;
   justify-self: start;
-  font: inherit;
-  cursor: pointer;
 }
 
 .contact-privacy {
   grid-column: 1 / -1;
   margin: 0;
-  color: var(--color-muted);
-  font-size: 0.88rem;
-  line-height: 1.6;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
+  line-height: var(--interlineado-texto);
 }
 
 .contact-privacy a {
-  color: var(--color-text);
+  color: var(--color-marca);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -1019,7 +1237,7 @@ html.js-anim .section-line[data-animate].is-visible {
       "intro"
       "form"
       "questionnaire";
-    gap: 3rem;
+    gap: var(--espacio-bloque);
   }
 }
 
@@ -1035,11 +1253,8 @@ html.js-anim .section-line[data-animate].is-visible {
   font-weight: 600;
 }
 
-.contact-form button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-  transform: none;
-  box-shadow: none;
+.contact-feedback:empty {
+  display: none;
 }
 
 /* ==================================================
@@ -1051,11 +1266,11 @@ html.js-anim .section-line[data-animate].is-visible {
   justify-content: flex-start; /* © y Privacidad a la izquierda; el botón ↑ es fijo */
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem 1.5rem;
-  padding: 2rem var(--gutter);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
-  font-size: 0.9rem;
+  gap: var(--espacio-s) var(--espacio-m);
+  padding: var(--espacio-l) var(--gutter);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-pequeno);
 }
 
 .site-footer p {
@@ -1063,7 +1278,7 @@ html.js-anim .section-line[data-animate].is-visible {
 }
 
 .site-footer a:hover {
-  color: var(--color-text);
+  color: var(--color-marca);
 }
 
 .back-to-top {
@@ -1071,12 +1286,11 @@ html.js-anim .section-line[data-animate].is-visible {
   right: 1.5rem;
   bottom: 1.5rem;
   z-index: 20;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  color: var(--color-text);
-  background: var(--color-surface);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  box-shadow: 0 6px 18px rgb(23 23 23 / 12%);
   display: grid;
   place-items: center;
   width: 3rem;
@@ -1105,11 +1319,11 @@ html.js-anim .section-line[data-animate].is-visible {
 
 .back-to-top.is-visible:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgb(0 0 0 / 30%);
+  box-shadow: var(--sombra-flotante);
 }
 
 .back-to-top:focus-visible {
-  outline: 3px solid #6aa9ff;
+  outline: 3px solid var(--color-marca);
   outline-offset: 3px;
 }
 

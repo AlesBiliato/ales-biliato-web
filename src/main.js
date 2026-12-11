@@ -1,41 +1,17 @@
 import "./style.css";
 import { initReveal } from "./reveal";
 import { initTheme } from "./theme";
+import { renderCabecera } from "./cabecera";
 import { initScrollUI } from "./scroll-ui";
 import proyectos from "virtual:proyectos";
 import { renderTarjeta } from "./proyectos-ui";
 
 document.querySelector("#app").innerHTML = /* HTML */ `
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Ales Biliato, inicio">
-      <img src="/logos/ales-biliato-logo-horizontal.webp" alt="Ales Biliato" />
-    </a>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label="Abrir menú"
-      aria-controls="main-nav"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
-
-    <nav class="main-nav" id="main-nav">
-      <a class="nav-button" href="#proyectos">Proyectos</a>
-      <a class="nav-button" href="#servicios">Servicios</a>
-      <a class="nav-button" href="#sobre-mi">Sobre mí</a>
-      <a class="nav-button" href="#contacto">Contacto</a>
-    </nav>
-  </header>
+  ${renderCabecera(true)}
 
   <main>
     <section class="hero">
       <div class="hero-content">
-        <a class="hero-badge" href="#contacto" data-animate>
-          <span class="hero-badge-dot" aria-hidden="true"></span>
-          Disponible para nuevos proyectos
-        </a>
         <h1 data-animate>
           <span class="hero-line">Diseño web en Menorca:</span>
           <span class="hero-line">páginas claras, modernas y profesionales.</span>
@@ -47,9 +23,19 @@ document.querySelector("#app").innerHTML = /* HTML */ `
         </p>
 
         <div class="hero-actions" data-animate style="--delay: 300ms">
-          <a class="button button-primary" href="#proyectos">Ver proyectos</a>
-          <a class="button button-secondary" href="#contacto">Hablemos</a>
+          <a class="button button-primary" href="#contacto">Hablemos</a>
+          <a class="button button-secondary" href="#proyectos">Ver proyectos</a>
         </div>
+
+        <a
+          class="hero-badge"
+          href="#contacto"
+          data-animate
+          style="--delay: 450ms"
+        >
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          Disponible para nuevos proyectos
+        </a>
       </div>
     </section>
 
@@ -88,6 +74,7 @@ document.querySelector("#app").innerHTML = /* HTML */ `
             Organizo el contenido, cuido la experiencia en móvil y ordenador y
             preparo la web para su publicación.
           </p>
+          <span class="service-link">Ver servicio →</span>
         </a>
 
         <a
@@ -109,6 +96,7 @@ document.querySelector("#app").innerHTML = /* HTML */ `
             interfaz como las funcionalidades para que la aplicación resulte
             útil y fácil de manejar.
           </p>
+          <span class="service-link">Ver servicio →</span>
         </a>
       </div>
     </section>
@@ -194,6 +182,11 @@ document.querySelector("#app").innerHTML = /* HTML */ `
             ></textarea>
           </label>
 
+          <button class="button button-primary" type="submit">
+            Enviar mensaje
+          </button>
+          <p class="contact-feedback" role="status" aria-live="polite"></p>
+
           <p class="contact-privacy">
             Alessandro Biliato utilizará tu nombre, correo electrónico y mensaje
             únicamente para responder a tu consulta sobre un proyecto. La base
@@ -205,11 +198,6 @@ document.querySelector("#app").innerHTML = /* HTML */ `
               >alesbiliatostudio@gmail.com</a
             >. <a href="/privacidad.html">Más información sobre privacidad</a>.
           </p>
-
-          <button class="button button-primary" type="submit">
-            Enviar mensaje
-          </button>
-          <p class="contact-feedback" role="status" aria-live="polite"></p>
         </form>
         <div class="contact-option contact-questionnaire">
           <h3>¿Ya sabes qué tipo de proyecto necesitas?</h3>
@@ -219,8 +207,8 @@ document.querySelector("#app").innerHTML = /* HTML */ `
             preparar una estimación más ajustada.
           </p>
 
-          <a class="button button-secondary" href="/cuestionario/">
-            Completar cuestionario
+          <a class="link-discreto" href="/cuestionario/">
+            Completar cuestionario →
           </a>
         </div>
       </div>

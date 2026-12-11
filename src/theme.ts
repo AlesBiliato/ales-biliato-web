@@ -27,28 +27,57 @@ export function initTheme(): PageRays {
   element.setAttribute("aria-hidden", "true");
   document.body.prepend(element);
 
-  const rays = createSideRays(element, {
-    rayColor1: "#FFC46B",
-    rayColor2: "#96c8ff",
-    origin: "top-right",
-    speed: 2.5,
-    intensity: 2,
-    spread: 2,
-    density: 5,
-    followMouse: true,
-    blend: 0.6,
-    sharpness: 0.5,
-    tilt: 0,
-    falloff: 1.6,
-    glow: 1,
-    saturation: 1,
-    dust: 0,
-    mouseInfluence: 0.5,
-    intro: true,
-    lightMode: true,
-    opacity: 1,
-    maxDevicePixelRatio: window.matchMedia("(max-width: 700px)").matches ? 1 : 2,
-  });
+  const movil = window.matchMedia("(max-width: 700px)").matches;
+  let rays: ReturnType<typeof createSideRays> = null;
+  let pausedBeforeStart = false;
 
-  return { element, setPaused: (paused) => rays?.setPaused(paused) };
+  const startRays = () => {
+    rays = createSideRays(element, {
+      rayColor1: "#FFC46B",
+      rayColor2: "#96c8ff",
+      origin: "top-right",
+      speed: 2.5,
+      intensity: 1.4,
+      spread: 2,
+      density: 5,
+      followMouse: true,
+      blend: 0.6,
+      sharpness: 0.5,
+      tilt: 0,
+      falloff: 1.6,
+      glow: 1,
+      saturation: 1,
+      dust: 0,
+      mouseInfluence: 0.5,
+      intro: true,
+      lightMode: true,
+      opacity: 1,
+      maxDevicePixelRatio: 2,
+    });
+    if (pausedBeforeStart) rays?.setPaused(true);
+  };
+
+  // Compilar el shader bloquea el hilo principal, así que los rayos arrancan
+  // cuando la página ya se ha pintado y el navegador está libre. Entran con un
+  // fundido (intro), por lo que el retraso no se aprecia.
+  const whenIdle = () => {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(startRays, { timeout: 2000 });
+    } else {
+      setTimeout(startRays, 300);
+    }
+  };
+  // En móvil el CSS ya pinta un degradado y no se carga WebGL.
+  if (!movil) {
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+  }
+
+  return {
+    element,
+    setPaused: (paused) => {
+      pausedBeforeStart = paused;
+      rays?.setPaused(paused);
+    },
+  };
 }

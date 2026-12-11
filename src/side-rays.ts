@@ -31,6 +31,8 @@ export interface SideRaysOptions {
   lightMode?: boolean;
   opacity?: number;
   maxDevicePixelRatio?: number;
+  /** Límite de fotogramas por segundo (0 = sin límite). */
+  maxFps?: number;
 }
 
 type Frame = { flipX: number; flipY: number; side: number };
@@ -251,6 +253,7 @@ export function createSideRays(
     light: options.lightMode ?? false,
     opacity: clamp(options.opacity ?? 1, 0, 1),
     maxRatio: clamp(options.maxDevicePixelRatio ?? 2, 0.5, 3),
+    frameGap: options.maxFps && options.maxFps > 0 ? 1000 / options.maxFps : 0,
   };
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -263,6 +266,7 @@ export function createSideRays(
   let reveal = (options.intro ?? true) && !reduced ? 0 : 1;
   let raf = 0;
   let last = 0;
+  let lastDraw = 0;
   let pageVisible = document.visibilityState !== "hidden";
   let paused = false;
   let resizePending = true;
@@ -298,6 +302,13 @@ export function createSideRays(
   const frame = (now: number) => {
     raf = 0;
     if (disposed || paused || !pageVisible) return;
+    // Con límite de fps se salta el dibujo (el tiempo sigue contando) y se
+    // espera al siguiente fotograma del navegador.
+    if (s.frameGap && now - lastDraw < s.frameGap - 2) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    lastDraw = now;
     if (resizePending) {
       resizePending = false;
       applyResize();
