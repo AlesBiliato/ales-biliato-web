@@ -37,7 +37,7 @@ export function initTheme(): PageRays {
       rayColor2: "#96c8ff",
       origin: "top-right",
       speed: 2.5,
-      intensity: 2,
+      intensity: 1.4,
       spread: 2,
       density: 5,
       followMouse: true,
