@@ -2,6 +2,16 @@
    1. CONFIGURACIÓN GLOBAL
 ================================================== */
 
+/* Inter variable, subconjunto latino (incluye tildes, ñ, ¿ ¡, comillas y €).
+   Se sirve desde /public/fonts; licencia en Inter-LICENSE.txt. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
 :root {
   --color-text: #171717;
   --color-muted: #666;
